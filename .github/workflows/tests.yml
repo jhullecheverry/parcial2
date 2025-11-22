@@ -1,0 +1,36 @@
+name: Tests and Analysis
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.x'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run All Tests
+      run: |
+        echo "Running tests..."
+        pytest test/ -v --maxfail=1 || exit 1
+
+    - name: Print Success Note
+      if: success()
+      run: |
+        echo "================================"
+        echo "            nota 5.0             "
+        echo "================================"
